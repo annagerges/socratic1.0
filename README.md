@@ -51,3 +51,6 @@ python -m unittest -v testing.py
 -Backend and Frontend interface
 
 -Evaluation of Socratic's preformance
+
+## Copyright
+Copyright (c) 2026 Anna Gerges. All rights reserved.
