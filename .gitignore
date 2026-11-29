@@ -98,6 +98,9 @@ StyleCopReport.xml
 *.svclog
 *.scc
 
+#ignore new env files. Nice try API scalpers ;)
+.env*
+
 # Chutzpah Test files
 _Chutzpah*
 
