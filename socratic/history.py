@@ -4,7 +4,7 @@
 def create_history():
     return []
 
-#if the text has spaces or has no letter/numbers then raise a ValueError, if not then create a dictionary w the user input and add that to history
+#if the text has only witespace or empty then raise a ValueError, if not then create a dictionary w the user input and add that to history
 def add_user_message(history, text):
     if not text or not text.strip():
         raise ValueError("Prompt cannot be empty")
