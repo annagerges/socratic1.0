@@ -4,7 +4,8 @@
     <SchemaVersion>2.0</SchemaVersion>
     <ProjectGuid>ea789084-f690-455b-bd8c-bda400d51d7d</ProjectGuid>
     <ProjectHome>.</ProjectHome>
-    <StartupFile>index.py</StartupFile>
+    <StartupFile>
+    </StartupFile>
     <SearchPath>
     </SearchPath>
     <WorkingDirectory>.</WorkingDirectory>

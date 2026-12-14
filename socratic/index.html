@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Socratic</title>
+    </head>
+
+    <body>
+        <h1>Socratic AI Tutor</h1>
+        <h2>For <strong>Your</strong> STEM Needs</h2>
+
+        <label for="mode-selection">Tutoring Mode</label>
+        <select id="mode-selection">
+            <option value="socratic" selected>Socratic (Default)</option>
+            <option value="hint">Hint</option>
+            <option value="example">Worked Example</option>
+            <option value="direct">Direct Explanation</option>
+        </select>
+
+        <button id="clear-btn" type="button">Clear Chat</button>
+
+        <hr>
+
+        <div id="chat-box"></div>
+
+        <form id="question-form">
+            <input type="text" id="question-input" placeholder="Ask Socratic" size="50" required />
+            <button type="submit" id="send-btn">Send</button>
+        </form>
+
+        <script>
+            var inputField = document.getElementById("question-input");
+            var chatBox = document.getElementById("chat-box");
+
+            document.getElementById("question-form").addEventListener("submit",
+                function(event) {
+                    event.preventDefault();
+                    let elt = document.getElementById("mode-selection");
+                    let mode = elt.value;
+
+                    let userMsg = document.createElement("p");
+                    userMsg.textContent = "You: " + inputField.value;
+                    chatBox.appendChild(userMsg);
+
+                    fetch("/chat", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ question: inputField.value, mode: mode })
+                    })
+                        .then(res => res.json())
+                        .then(data => {
+                            let tutorMsg = document.createElement("p");
+                            tutorMsg.textContent = "Tutor: " + data.reply;
+                            chatBox.appendChild(tutorMsg);
+                        });
+                    inputField.value = "";
+                }
+            )
+
+            document.getElementById("clear-btn").addEventListener("click",
+                function () {
+                    fetch("/clear", { method: "POST" })
+                        .then(() => {
+                            chatBox.innerHTML = "";
+                        });
+                })
+        </script>
+
+    </body>    
+
+
+
+</html>

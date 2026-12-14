@@ -1,57 +1,44 @@
-import history as hist
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
+from pydantic import BaseModel
 import prompts as prmpts
+import history as hist
 import gemini_client as gem
 
-#create history, extablish default mode and instructions
-chat_history=hist.create_history()
-current_mode="socratic"
-current_instruction = prmpts.get_mode_prompt(current_mode)
+app = FastAPI()
+app.state.history=hist.create_history()
 
-##special command guide
-print("Enter these commands somewhere in your messages as neeeded: \nclear1 to clear history."+
-      "\nsocratic(default mode) for socratic questioning,"+
-      "\nhint for hints,"+
-      "\ndirect for direct explanations,"+
-      "\nexample for a worked example,"+
-      "\nand \"quit5\" or \"exit5\" on it's own line to exit")
+class QuestionRequest(BaseModel):
+    question: str
+    mode: str="socratic"
 
-while(True):
-    user_input=input("\nYou: ").strip()
+#send question to API
+@app.post("/chat")
+async def ask_question(payload: QuestionRequest):
+    mode = payload.mode.lower().strip()
+    instruction=prmpts.get_mode_prompt(mode)
+    if instruction is None:
+        instruction=prmpts.get_mode_prompt("socratic")
+        mode="socratic"
 
-    #if they enter a newline or whitespace char
-    if not user_input:
-        continue
+    try:
+        hist.add_user_message(app.state.history, payload.question)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
 
-    #if they type "quit5" or "exit5" somewhere in their answer
-    if user_input.lower() in ("quit5", "exit5"):
-        print("Farewell")
-        break
-
-    #if "clear1" is in user input then clear history
-    elif "clear1" in user_input.lower():
-        hist.clear_history(chat_history)
-        continue
-
-    #if their text only has one of the mode names then switch to that mode and go to the next loop to preserve API calls
-    elif user_input.lower() in ("socratic","direct","example","hint"):
-        current_mode=user_input
-        current_instruction=prmpts.get_mode_prompt(current_mode)
-        continue
-    
-    #sent message to Gemini
-    hist.add_user_message(chat_history, user_input)
-
-    #get reply and steps list from Gemini
-    reply, steps = gem.send_message(chat_history, current_instruction)
-    
-    #if there is a reply, display it. Otherwise, delete the query from chat history
+    reply, steps = gem.send_message(app.state.history, instruction)
     if reply:
-        print(f"\nTutor: {reply}")
-        hist.add_model_steps(chat_history, steps)
+        hist.add_model_steps(app.state.history, steps)
+        return {"reply": reply, "mode": mode}
     else:
-        chat_history.pop()
+        app.state.history.pop()
+        raise HTTPException(status_code=502, detail="Failed to get response from tutor. Try again later.")
 
-    #switch back to default mode
-    current_mode="socratic"
-    current_instruction=prmpts.get_mode_prompt(current_mode)
+@app.get("/")
+async def serve_frontend():
+    return FileResponse("index.html")
 
+@app.post("/clear")
+async def clear_chat():
+    hist.clear_history(app.state.history)
+    return {"status": "cleared"}
