@@ -25,7 +25,7 @@ A modular Python tutor powered by the Google Gemini API. Instead of handing out 
 4. Run the tutor in terminal: fastapi dev index.py
 
 
-## Messsage Commands (using the dropdown or pressing clear btn does the same thing)
+## Different modes 
 
 | Command | Action |
 | :--- | :--- |
@@ -33,8 +33,7 @@ A modular Python tutor powered by the Google Gemini API. Instead of handing out 
 | `hint` | Gives a single-step hint on your next turn |
 | `direct` | Explains the relevant concepts just short of solving |
 | `example` | Walks through a similar example problem |
-| `clear1` | Clears the current chat history |
-| `quit5` / `exit5` | Exits the application |
+
 
 ## Running Tests
 ```bash
