@@ -14,7 +14,8 @@ A modular Python tutor powered by the Google Gemini API. Instead of handing out 
 - `history.py` – Stateless chat history helpers and input validation.
 - `gemini_client.py` – Gemini API wrapper and error handling.
 - `testing.py` – Unit tests built with Python's `unittest` framework.
-- `index.html` - The local HTML file created linked to the AI backend when using fast API
+- `index.html` - The HTML file read + returned when client server requests root path.
+- `style.css` - The CSS file read + returned when client side server requests it.
 
 ## Setup & Usage
 
