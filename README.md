@@ -1,10 +1,10 @@
 # Socratic1.0
 
-A modular Python CLI tutor powered by the Google Gemini API. Instead of handing out answers, it guides you through problems step-by-step using Socratic questioning, with one-turn overrides when you need a hint, explanation, or worked example.
+A modular Python tutor powered by the Google Gemini API. Instead of handing out answers, it guides you through problems step-by-step using Socratic questioning, with one-turn overrides when you need a hint, explanation, or worked example.
 
 ## Features
 - **Socratic by Default:** Guides you with focused questions rather than solving the problem for you.
-- **One-Turn Mode Overrides:** Switch to `hint`, `direct`, or `example` for a single turn. The tutor automatically snaps back to `socratic` mode afterward.
+- **Customizable modes:** Users can pick tutoring mode from dropdown
 - **Stateless History Management:** Conversation history is managed locally and rolls back cleanly if an API call fails.
 - **Plain-Text Math:** Outputs readable plain-text math in the terminal without raw LaTeX clutter.
 
@@ -14,25 +14,17 @@ A modular Python CLI tutor powered by the Google Gemini API. Instead of handing 
 - `history.py` – Stateless chat history helpers and input validation.
 - `gemini_client.py` – Gemini API wrapper and error handling.
 - `testing.py` – Unit tests built with Python's `unittest` framework.
+- `index.html` - The local HTML file created linked to the AI backend when using fast API
 
 ## Setup & Usage
 
 1. Install the Gemini SDK:
-   ```bash
-   pip install google-genai
-   ```
+2. Set your API key as an environment variable
+3. Download FAST API
+4. Run the tutor in terminal: fastapi dev index.py
 
-2. Set your API key as an environment variable:
-   ```powershell
-   $env:GEMINI_API_KEY="your_api_key_here"
-   ```
 
-3. Run the tutor:
-   ```bash
-   python index.py
-   ```
-
-## Commands
+## Messsage Commands (using the dropdown or pressing clear btn does the same thing)
 
 | Command | Action |
 | :--- | :--- |
@@ -48,8 +40,8 @@ A modular Python CLI tutor powered by the Google Gemini API. Instead of handing 
 python -m unittest -v testing.py
 ```
 ## Coming soon
--CSS on the browser
 -Evaluation of Socratic's preformance
+-2.0 version
 
 ## Copyright
 Copyright (c) 2026 Anna Gerges. All rights reserved.
