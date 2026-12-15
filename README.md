@@ -48,8 +48,7 @@ A modular Python CLI tutor powered by the Google Gemini API. Instead of handing 
 python -m unittest -v testing.py
 ```
 ## Coming soon
--Backend and Frontend interface
-
+-CSS on the browser
 -Evaluation of Socratic's preformance
 
 ## Copyright
