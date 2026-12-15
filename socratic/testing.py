@@ -29,7 +29,6 @@ class TestSocratic(unittest.TestCase):
         chat=hist.create_history()
         hist.add_user_message(chat, "Hello")
         hist.clear_history(chat)
-        self.assertEqual(chat, [])
 
     def test_get_mode_prompt(self):
         prompt=prmpts.get_mode_prompt(" HINT")

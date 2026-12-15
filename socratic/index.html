@@ -3,45 +3,61 @@
     <head>
         <meta charset="utf-8">
         <title>Socratic</title>
+        <link rel="stylesheet" href="style.css">
     </head>
 
     <body>
-        <h1>Socratic AI Tutor</h1>
-        <h2>For <strong>Your</strong> STEM Needs</h2>
+        <!-- The body of the website is wrapped in the app-container div for a clean, card layout -->
+        <div class="app-container">
+            <h1>Socratic AI Tutor</h1>
+            <h2>For <strong>Your</strong> STEM Needs</h2>
 
-        <label for="mode-selection">Tutoring Mode</label>
-        <select id="mode-selection">
-            <option value="socratic" selected>Socratic (Default)</option>
-            <option value="hint">Hint</option>
-            <option value="example">Worked Example</option>
-            <option value="direct">Direct Explanation</option>
-        </select>
+            <!-- Mode selection dropdown and clear chat button -->
+            <div id="mode-and-clear">
+                <label id="mode-label" for="mode-selection">Tutoring Mode</label>
+                <select id="mode-selection">
+                    <option value="socratic" selected>Socratic (Default)</option>
+                    <option value="hint">Hint</option>
+                    <option value="example">Worked Example</option>
+                    <option value="direct">Direct Explanation</option>
+                </select>
 
-        <button id="clear-btn" type="button">Clear Chat</button>
+                <button id="clear-btn" type="button">Clear Chat</button>
+            </div>
 
-        <hr>
 
-        <div id="chat-box"></div>
+            <hr>
+            <div id="chat-box"></div>
 
-        <form id="question-form">
-            <input type="text" id="question-input" placeholder="Ask Socratic" size="50" required />
-            <button type="submit" id="send-btn">Send</button>
-        </form>
+            <!-- The textbox and send button -->
+            <form id="question-form">
+                <input type="text" id="question-input" placeholder="Ask Socratic" size="50" required />
+                <button type="submit" id="send-btn">Send</button>
+            </form>
+        </div>
+
 
         <script>
+           //access the input and chatbox elements
             var inputField = document.getElementById("question-input");
             var chatBox = document.getElementById("chat-box");
 
+            //event listener for any prompt submissions (clicking send button or enter key)
             document.getElementById("question-form").addEventListener("submit",
-                function(event) {
+                function (event) {
+                    //prevent the page from restarting so that the prompt can to to the ai backend
                     event.preventDefault();
+
+                    //get selected mode
                     let elt = document.getElementById("mode-selection");
                     let mode = elt.value;
 
+                    //put user message in the textbox
                     let userMsg = document.createElement("p");
                     userMsg.textContent = "You: " + inputField.value;
                     chatBox.appendChild(userMsg);
 
+                    //api call w question and mode
                     fetch("/chat", {
                         method: "POST",
                         headers: { "Content-Type": "application/json" },
@@ -49,21 +65,25 @@
                     })
                         .then(res => res.json())
                         .then(data => {
+                            //put tutor reply into chatbox div
                             let tutorMsg = document.createElement("p");
                             tutorMsg.textContent = "Tutor: " + data.reply;
                             chatBox.appendChild(tutorMsg);
                         });
+
                     inputField.value = "";
                 }
             )
 
+            //event listener for clear chat button
             document.getElementById("clear-btn").addEventListener("click",
                 function () {
+                    //erase chat history and text in chatbox
                     fetch("/clear", { method: "POST" })
                         .then(() => {
                             chatBox.innerHTML = "";
                         });
-                })
+                })                            
         </script>
 
     </body>    

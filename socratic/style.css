@@ -1,0 +1,183 @@
+/* Base Page Styling */
+body {
+    background-color: #EBF4FA;
+    color: #1E293B;
+    text-align: center;
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    margin: 0;
+    padding: 24px 16px;
+    min-height: 100vh;
+}
+
+/* Page Container Card */
+.app-container {
+    max-width: 750px;
+    margin: 0 auto;
+    background: #FFFFFF;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(30, 58, 95, 0.06);
+    padding: 24px 32px;
+    border: 1px solid rgba(200, 220, 235, 0.4);
+}
+
+/*Main header*/
+h1 {
+    color: #1E3A5F; 
+    font-size: 1.85rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+    letter-spacing: -0.4px;
+}
+
+h2 {
+    color: #4A6B82;
+    font-size: 1.05rem;
+    font-weight: 500;
+    margin-top: 0;
+    margin-bottom: 24px;
+}
+
+    /*The part of the h2 nested in the strong tag*/
+    h2 strong {
+        color: #D97706;
+        font-weight: 600;
+    }
+
+/*The div w the mode selection and clear button*/
+#mode-and-clear {
+    background-color: #1E3A5F; 
+    padding: 10px 18px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+    /*The label in mode and clear div*/
+    #mode-and-clear label {
+        color: #F59E0B; 
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+#mode-selection {
+    background-color: #264A75;
+    color: #FDE68A; 
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    border-radius: 6px;
+    padding: 5px 10px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+    outline: none;
+}
+
+#clear-btn {
+    background-color: #FEE2E2; 
+    color: #B91C1C; 
+    border: 1px solid #FECACA;
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s;
+}
+
+    #clear-btn:hover {
+        background-color: #FCA5A5;
+        color: #991B1B;
+    }
+
+hr {
+    border: 0;
+    border-top: 1px solid #E2E8F0;
+    margin: 20px 0;
+}
+
+#chat-box {
+    max-width: 100%;
+    margin: 20px 0;
+    padding: 16px;
+    background-color: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    min-height: 280px;
+    max-height: 420px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: left;
+}
+
+    /* Speech Bubble paragraph tags */
+    #chat-box p {
+        margin: 0;
+        padding: 10px 14px;
+        border-radius: 12px;
+        max-width: 80%;
+        font-size: 0.92rem;
+        line-height: 1.45;
+    }
+
+        /* User Message (Right-aligned) */
+        #chat-box p:nth-child(odd) {
+            align-self: flex-end;
+            background-color: #3B82F6;
+            color: #FFFFFF;
+            border-bottom-right-radius: 2px;
+        }
+
+        /* Tutor Message (Left-aligned) */
+        #chat-box p:nth-child(even) {
+            align-self: flex-start;
+            background-color: #E2E8F0;
+            color: #1E293B;
+            border-bottom-left-radius: 2px;
+        }
+
+/* Question Input Form */
+#question-form {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+/*The input space*/
+#question-input {
+    flex-grow: 1;
+    background-color: #FFFFFF;
+    border: 1.5px solid #CBD5E1;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: #1E293B;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+    /*When user is typing in the text box*/
+    #question-input:focus {
+        border-color: #3B82F6;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    }
+
+#send-btn {
+    background-color: #2563EB;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+
+    #send-btn:hover {
+        background-color: #1D4ED8;
+    }
