@@ -40,8 +40,6 @@ A modular Python tutor powered by the Google Gemini API. Instead of handing out 
 python -m unittest -v testing.py
 ```
 ## Coming soon
--Resolving major history storage issue
--Error handling
 -Rigourous Testing
 -2.0 version
 
