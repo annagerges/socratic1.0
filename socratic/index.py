@@ -42,7 +42,7 @@ async def ask_question(payload: QuestionRequest):
     #if there is a reply, add the model steps into the history and return the reply and mode. Otherwise, erase the query from chat history and raise an HTTPException
     if reply:
         hist.add_model_steps(app.state.sessions[payload.session_id], steps)
-        return {"reply": reply, "mode": mode, "session_id": payload.payload.session_id}
+        return {"reply": reply, "mode": mode, "session_id": payload.session_id}
     else:
         app.state.sessions[payload.session_id].pop()
         raise HTTPException(status_code=502, detail="Failed to get response from tutor. Try again later.")
@@ -62,8 +62,8 @@ async def serve_css():
 
 #when client clicks clear btn, clear history and confirm that history is cleared
 @app.post("/clear")
-async def clear_chat(sessionID):
-    if sessionID in app.state.sessions:
-        hist.clear_history(app.state.sessions[sessionID])
+async def clear_chat(session_id):
+    if session_id in app.state.sessions:
+        hist.clear_history(app.state.sessions[session_id])
         return {"status": "cleared"}
     raise HTTPException(status_code=404, detail="session_id not found")

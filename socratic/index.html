@@ -42,10 +42,10 @@
 
 
         <script>
-           //access the input and chatbox elements
+           //access the input and chatbox elements and initialize session id to null so that it can be randomly assigned in the backend
             var inputField = document.getElementById("question-input");
             var chatBox = document.getElementById("chat-box");
-
+            var sessionID = null
             //event listener for any prompt submissions (clicking send button or enter key)
             document.getElementById("question-form").addEventListener("submit",
                 function (event) {
@@ -65,16 +65,20 @@
                     fetch("/chat", {
                         method: "POST",
                         headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({ question: inputField.value, mode: mode })
+                        body: JSON.stringify({ question: inputField.value, mode: mode, session_id: sessionID })
                     })
                         .then(res => res.json())
                         .then(data => {
                             //put tutor reply into chatbox div
                             let tutorMsg = document.createElement("p");
-                            tutorMsg.textContent = "Tutor: " + data.reply;
+                            if(data.reply!=null)
+                                tutorMsg.textContent = "Tutor: " + data.reply;
+
+                            if (data.session_id != null) 
+                                sessionID = data.session_id;
+                            
                             chatBox.appendChild(tutorMsg);
                         });
-
                     inputField.value = "";
                 }
             )
@@ -83,7 +87,7 @@
             document.getElementById("clear-btn").addEventListener("click",
                 function () {
                     //erase chat history and text in chatbox
-                    fetch("/clear", { method: "POST" })
+                    fetch("/clear?session_id="+sessionID, { method: "POST" })
                         .then(() => {
                             chatBox.innerHTML = "";
                         });
